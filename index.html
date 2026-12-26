@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalGrove</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#066853;--t:#daf6ec;--glow:#7de9c4">
+  <header>
+    <nav><b><i>∿</i>SignalGrove</b><span>TIME SERIES ANALYSIS</span></nav>
+    <h1>Spot unusual readings</h1>
+    <p>Compare each reading with its recent history and see which spikes cross the alert threshold.</p>
+  </header>
+  <main>
+    <aside><h2>Sensor readings</h2>
+<label>Values in time order<textarea rows="7" id="data" maxlength="16000" spellcheck="false"></textarea></label>
+<small>Separate values with commas or spaces. Up to 1,000 readings.</small>
+<label>Baseline method<select id="method"><option value="mad">Median and MAD</option><option value="sd">Mean and standard deviation</option></select></label>
+<label>Window · <span id="w"></span> readings<input id="window" type="range" min="5" max="40" value="12"></label>
+<label>Alert threshold · <span id="k"></span> × spread<input id="factor" type="range" min="1" max="6" value="3.5" step="0.25"></label>
+<label>Minimum spread<input id="floor" type="number" value="1" min="0.001" max="1000000" step="0.1"></label>
+<button class="primary" id="go">Scan readings →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Reading history</h2><span class="badge" id="methodName"></span></div>
+<div id="plot"></div>
+<div class="row"><small>Orange dots mark alerts. The shaded area shows the expected range.</small></div>
+<article id="detail"></article>
+<div class="row"><h2>Flagged readings</h2><small>Choose a row or tap the chart</small></div>
+<div class="scroll" id="rows"></div>
+<details><summary>Compare both methods</summary><p id="comparison"></p></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 SignalGrove</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
